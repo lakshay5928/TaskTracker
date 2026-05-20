@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>TaskFlow Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="sov" id="sov" onclick="closeSB()"></div>
+
+  <aside class="sb" id="sb">
+    <div class="sbh">
+      <div class="logo">
+        <div class="logo-i">✅</div>TaskFlow
+      </div>
+      <div class="uc">
+        <div class="ua">AS</div>
+        <div>
+          <div class="un">Aryan Sharma</div>
+          <div class="ur">MIET Meerut · CSE</div>
+        </div>
+      </div>
+    </div>
+    <div class="sbn">
+      <div class="snl">Views</div>
+      <div class="ni act" onclick="sv('all',this)" data-v="all"><span class="nic">📋</span>All Tasks<span class="nc"
+          id="nc-all">0</span></div>
+      <div class="ni" onclick="sv('today',this)" data-v="today"><span class="nic">📅</span>Today<span class="nc"
+          id="nc-today">0</span></div>
+      <div class="ni" onclick="sv('active',this)" data-v="active"><span class="nic">🔵</span>Active<span class="nc"
+          id="nc-active">0</span></div>
+      <div class="ni" onclick="sv('completed',this)" data-v="completed"><span class="nic">✅</span>Completed<span
+          class="nc" id="nc-completed">0</span></div>
+      <div class="ni dng" onclick="sv('overdue',this)" data-v="overdue"><span class="nic">⚠️</span>Overdue<span
+          class="nc" id="nc-overdue">0</span></div>
+      <div class="ni" onclick="sv('pinned',this)" data-v="pinned"><span class="nic">📌</span>Pinned<span class="nc"
+          id="nc-pinned">0</span></div>
+      <div class="snl" style="margin-top:13px">Projects</div>
+      <div id="pnl"></div>
+    </div>
+    <div class="sqs">
+      <div class="sql">Quick Stats</div>
+      <div class="sqg">
+        <div class="sqm">
+          <div class="n" id="sm-t" style="color:var(--ac)">0</div>
+          <div class="l">Total</div>
+        </div>
+        <div class="sqm">
+          <div class="n" id="sm-d" style="color:var(--ok)">0</div>
+          <div class="l">Done</div>
+        </div>
+        <div class="sqm">
+          <div class="n" id="sm-o" style="color:var(--er)">0</div>
+          <div class="l">Overdue</div>
+        </div>
+        <div class="sqm">
+          <div class="n" id="sm-td" style="color:var(--wa)">0</div>
+          <div class="l">Today</div>
+        </div>
+      </div>
+    </div>
+    <div class="sbf"><button class="atb" onclick="openM()">＋ New Task</button></div>
+  </aside>
+
+  <div class="mn">
+    <div class="tb">
+      <button class="hb" onclick="openSB()">☰</button>
+      <div class="pt" id="pgTitle">All Tasks</div>
+      <div class="tbs"><span style="color:var(--mu);font-size:.88rem">🔍</span><input type="text" id="srch"
+          placeholder="Search tasks…" oninput="render()" /></div>
+      <div class="vbs">
+        <button class="vb act" id="lv" onclick="slv('list',this)" title="List">☰</button>
+        <button class="vb" id="gv" onclick="slv('grid',this)" title="Grid">⊞</button>
+      </div>
+    </div>
+    <div class="ca" id="ca"></div>
+  </div>
+
+  <div class="bb" id="bb">
+    <span class="bbc" id="bbc">0 selected</span>
+    <div class="bbs"></div>
+    <button class="bb-btn bbc2" onclick="ba('completed')">✓ Complete</button>
+    <button class="bb-btn bbp" onclick="ba('in-progress')">↺ Progress</button>
+    <button class="bb-btn bbd" onclick="ba('delete')">🗑 Delete</button>
+    <button class="bb-btn bbx" onclick="cs()">✕</button>
+  </div>
+
+  <div class="tc2" id="tc2"></div>
+
+  <div class="mo" id="mo" onclick="closeMBG(event)">
+    <div class="md">
+      <div class="mh">
+        <div class="mt" id="mTitle">New Task</div><button class="mx" onclick="closeM()">✕</button>
+      </div>
+      <div class="mtabs" id="mTabs" style="display:none">
+        <button class="mtab act" onclick="stab('details',this)">Details</button>
+        <button class="mtab" onclick="stab('subtasks',this)">Subtasks <span id="stBdg"></span></button>
+        <button class="mtab" onclick="stab('comments',this)">Comments <span id="cmBdg"></span></button>
+      </div>
+      <div class="mb" id="mBody"></div>
+      <div class="mf" id="mFoot"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
